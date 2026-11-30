@@ -557,21 +557,26 @@ h2 {
 .about-image-wrap {
   position: relative;
   width: min(100%, 400px);
+  aspect-ratio: 1;
   justify-self: center;
 }
 
 .about-image-wrap::before {
   position: absolute;
   z-index: -1;
-  inset: 15px -15px -15px 15px;
+  inset: 12px -12px -12px 12px;
   border: 1px solid rgba(200, 216, 120, 0.38);
+  border-radius: 50%;
   content: "";
 }
 
 .about-image {
   width: 100%;
-  aspect-ratio: 0.91;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
   object-fit: cover;
+  object-position: 50% 35%;
   filter: saturate(0.78);
 }
 
