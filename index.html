@@ -57,7 +57,14 @@
     <div class="media-modal-backdrop" data-close-media></div>
     <section class="media-modal-panel" role="dialog" aria-modal="true" aria-label="Media">
       <button class="media-modal-close" type="button" aria-label="Zamknij" data-close-media>×</button>
+      <h2 class="media-modal-heading"></h2>
       <iframe class="media-modal-frame" title="Media" loading="lazy"></iframe>
+      <div class="video-layout" hidden>
+        <div class="video-player">
+          <iframe class="video-player-frame" title="Odtwarzacz wideo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="video-list" role="list" aria-label="Lista filmów"></div>
+      </div>
     </section>
   </div>
 

@@ -22,9 +22,21 @@ const projectGrid = document.getElementById("project-grid");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mediaModal = document.getElementById("media-modal");
 const mediaModalFrame = mediaModal ? mediaModal.querySelector(".media-modal-frame") : null;
+const mediaModalHeading = mediaModal ? mediaModal.querySelector(".media-modal-heading") : null;
+const videoLayout = mediaModal ? mediaModal.querySelector(".video-layout") : null;
+const videoPlayerFrame = mediaModal ? mediaModal.querySelector(".video-player-frame") : null;
+const videoList = mediaModal ? mediaModal.querySelector(".video-list") : null;
+const playlistId = "PLkXJmTe_aZnZncsAHK4LgkP6kkt-ataG3";
+const videos = [
+  { id: "AiC7qJufSwU", title: "Contra - Live @ OKiR Grodków 27.09.2013" },
+  { id: "WgJ4EPreOQ4", title: "Mixtura - Machina II (Live@Klub DeK Grodków 21.12.2013)" },
+  { id: "Oc_4ek29qbk", title: "Mixtura - Tajemnice (Live@Klub DeK Grodków 21.12.2013)" },
+  { id: "5O2jNzRwhys", title: "Earl Thomas (Live @ Blues Party Grodków 16.11.2013) HQ" },
+  { id: "U1FiemMzG4o", title: "Jamal - Live @ Meskie Granie 2015 Żywiec (audio remaster)" },
+];
 const mediaSources = {
   music: { title: "Muzyka", url: "https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/loleus/&color=%23c8d878&auto_play=false" },
-  video: { title: "Wideo", url: "https://www.youtube.com/embed?listType=playlist&list=PLkXJmTe_aZnZncsAHK4LgkP6kkt-ataG3" },
+  video: { title: "Music Videos", url: "" },
   photo: { title: "Fotografia", url: "https://drive.google.com/embeddedfolderview?id=1AohX54V-sFQq_1fWE1C6FJYI7rj0inqH#grid" },
 };
 
@@ -75,7 +87,66 @@ function closeMediaModal() {
   if (!mediaModal || !mediaModalFrame) return;
   mediaModal.hidden = true;
   mediaModalFrame.src = "";
+  if (videoPlayerFrame) videoPlayerFrame.src = "";
   document.body.classList.remove("media-open");
+}
+
+function selectVideo(video, item) {
+  if (!videoPlayerFrame) return;
+  videoPlayerFrame.src = `https://www.youtube-nocookie.com/embed/${video.id}?rel=0`;
+  if (videoList) {
+    videoList.querySelectorAll(".video-item").forEach((button) => {
+      button.classList.remove("is-active");
+      button.removeAttribute("aria-current");
+    });
+  }
+  if (item) {
+    item.classList.add("is-active");
+    item.setAttribute("aria-current", "true");
+  }
+}
+
+function renderVideoList(videoItems) {
+  if (!videoList) return;
+  videoList.replaceChildren();
+  videoItems.forEach((video, index) => {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "video-item";
+    item.setAttribute("role", "listitem");
+    item.setAttribute("aria-label", `Odtwórz: ${video.title}`);
+
+    const thumbnail = document.createElement("img");
+    thumbnail.src = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+    thumbnail.alt = "";
+    thumbnail.loading = "lazy";
+
+    const title = document.createElement("span");
+    title.className = "video-item-title";
+    title.textContent = video.title;
+
+    item.append(thumbnail, title);
+    item.addEventListener("click", () => selectVideo(video, item));
+    videoList.append(item);
+    if (index === 0) selectVideo(video, item);
+  });
+}
+
+async function refreshVideoList() {
+  try {
+    const response = await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=${playlistId}`);
+    if (!response.ok) throw new Error("Nie udało się pobrać playlisty");
+    const documentXml = new DOMParser().parseFromString(await response.text(), "application/xml");
+    const entries = [...documentXml.querySelectorAll("entry")];
+    if (!entries.length) return;
+    const playlistVideos = entries.map((entry) => ({
+      id: entry.querySelector("videoId")?.textContent || "",
+      title: entry.querySelector("title")?.textContent || "",
+    })).filter((video) => video.id);
+    if (playlistVideos.length) renderVideoList(playlistVideos);
+  } catch {
+    // The complete fallback list remains available if YouTube blocks RSS access.
+  }
 }
 
 document.querySelectorAll("[data-media]").forEach((trigger) => {
@@ -84,7 +155,16 @@ document.querySelectorAll("[data-media]").forEach((trigger) => {
     const media = mediaSources[trigger.dataset.media];
     if (!media) return;
     mediaModalFrame.title = media.title;
-    mediaModalFrame.src = media.url;
+    if (mediaModalHeading) mediaModalHeading.textContent = media.title;
+    const isVideo = trigger.dataset.media === "video";
+    if (mediaModalFrame) mediaModalFrame.hidden = isVideo;
+    if (videoLayout) videoLayout.hidden = !isVideo;
+    if (isVideo) {
+      renderVideoList(videos);
+      refreshVideoList();
+    } else {
+      mediaModalFrame.src = media.url;
+    }
     mediaModal.hidden = false;
     document.body.classList.add("media-open");
   });
