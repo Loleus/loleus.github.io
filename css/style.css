@@ -1516,6 +1516,7 @@ main {
 .project-card {
   border-color: rgba(78, 88, 102, 0.22);
   background: rgba(255, 255, 255, 0.46);
+  cursor: pointer;
 }
 
 .project-card:hover {

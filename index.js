@@ -32,6 +32,11 @@ function createProjectCard(project, index) {
   const card = document.createElement("article");
   card.className = `project-card reveal${project.featured ? " project-card-featured" : ""}`;
   card.style.setProperty("--card-index", index % 6);
+  const projectUrl = `https://loleus.github.io/${project.name}/`;
+  card.addEventListener("click", (event) => {
+    if (event.target.closest("a")) return;
+    window.open(projectUrl, "_blank", "noopener,noreferrer");
+  });
   const image = document.createElement("img");
   image.className = "project-image";
   image.src = project.image.startsWith("http") ? project.image : `./assets/project-covers/${project.image}`;
@@ -60,7 +65,7 @@ function createProjectCard(project, index) {
   const links = document.createElement("div");
   links.className = "project-links";
   const visitLink = document.createElement("a");
-  visitLink.href = `https://loleus.github.io/${project.name}/`;
+  visitLink.href = projectUrl;
   visitLink.target = "_blank";
   visitLink.rel = "noreferrer";
   visitLink.setAttribute("aria-label", `Otwórz projekt ${project.name}`);
