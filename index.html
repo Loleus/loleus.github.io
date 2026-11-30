@@ -4,18 +4,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-  <meta property="og:image" content="./assets/bgc.jpg" />
-  <link rel="stylesheet" href="./components/repos/style.css">
-  <link rel="stylesheet" href="./css/style.css">
+  <meta name="theme-color" content="#111313" />
+  <meta name="description" content="Portfolio Łukasza Kamińskiego — projekty webowe, gry i eksperymenty." />
+  <meta property="og:image" content="./assets/me.jpg" />
+  <link rel="icon" href="./assets/me.jpg" />
+  <link rel="stylesheet" href="./css/style.css" />
   <script type="module" src="./index.js"></script>
-  <title>Repos</title>
+  <title>Łukasz Kamiński — projekty i eksperymenty</title>
 </head>
 
 <body>
-  <my-repos>
-  </my-repos>
-  <canvas id="grid"></canvas>
+  <div class="polygon-field" aria-hidden="true">
+    <span class="polygon polygon-one"></span>
+    <span class="polygon polygon-two"></span>
+    <span class="polygon polygon-three"></span>
+    <span class="polygon polygon-four"></span>
+    <span class="polygon polygon-five"></span>
+    <span class="polygon polygon-six"></span>
+    <span class="polygon polygon-seven"></span>
+    <span class="polygon polygon-eight"></span>
+    <span class="polygon polygon-nine"></span>
+    <span class="polygon polygon-ten"></span>
+    <span class="polygon polygon-eleven"></span>
+    <span class="polygon polygon-twelve"></span>
+  </div>
+  <main>
+    <section class="hero section-shell" id="home" aria-label="some things">
+      <h1>some things</h1>
+    </section>
+
+    <section class="projects section-shell" id="projects">
+      <div class="project-grid" id="project-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="about section-shell" id="about" aria-label="About Me">
+      <div class="about-image-wrap reveal"><img src="./assets/me.jpg" alt="me" class="about-image" /></div>
+      <div class="about-copy reveal">
+        <p class="about-text">Hi, here Łukasz Kamiński aka Lolo. I'm passionate about programming web aplications, and taking pictures.</p>
+      </div>
+    </section>
+
+    <section class="elsewhere section-shell" id="elsewhere">
+      <div class="elsewhere-grid">
+        <button class="elsewhere-card reveal" type="button" data-media="music" aria-controls="media-modal">Music Tracks</button>
+        <button class="elsewhere-card reveal" type="button" data-media="video" aria-controls="media-modal">Music Videos</button>
+        <button class="elsewhere-card reveal" type="button" data-media="photo" aria-controls="media-modal">Photo Gallery</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="media-modal" id="media-modal" hidden>
+    <div class="media-modal-backdrop" data-close-media></div>
+    <section class="media-modal-panel" role="dialog" aria-modal="true" aria-label="Media">
+      <button class="media-modal-close" type="button" aria-label="Zamknij" data-close-media>×</button>
+      <iframe class="media-modal-frame" title="Media" loading="lazy"></iframe>
+    </section>
+  </div>
+
 </body>
 
 </html>
