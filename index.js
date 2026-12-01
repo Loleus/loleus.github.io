@@ -220,3 +220,55 @@ function requestPolygonUpdate() {
 window.addEventListener("scroll", requestPolygonUpdate, { passive: true });
 window.addEventListener("resize", requestPolygonUpdate);
 updatePolygons();
+
+const fullscreenToggle = document.getElementById("fullscreen-toggle");
+if (fullscreenToggle) {
+  if (!document.fullscreenEnabled) {
+    fullscreenToggle.hidden = true;
+  } else {
+    const updateFullscreenToggle = () => {
+      const isFullscreen = Boolean(document.fullscreenElement);
+      fullscreenToggle.setAttribute("aria-pressed", String(isFullscreen));
+      const label = isFullscreen ? "Wyłącz pełny ekran" : "Włącz pełny ekran";
+      fullscreenToggle.setAttribute("aria-label", label);
+      fullscreenToggle.title = label;
+    };
+
+    fullscreenToggle.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+        } else {
+          await document.documentElement.requestFullscreen();
+        }
+      } catch (error) {
+        console.error("Failed to toggle fullscreen", error);
+      }
+    });
+    document.addEventListener("fullscreenchange", updateFullscreenToggle);
+    updateFullscreenToggle();
+  }
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js", {
+    scope: "./",
+    updateViaCache: "none",
+  }).then((registration) => {
+    let updateCheckInProgress = false;
+    const checkForUpdates = () => {
+      if (!navigator.onLine || updateCheckInProgress) return;
+      updateCheckInProgress = true;
+      registration.update()
+        .catch((error) => console.error("Failed to check for app updates", error))
+        .finally(() => {
+          updateCheckInProgress = false;
+        });
+    };
+
+    checkForUpdates();
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") checkForUpdates();
+    });
+  }).catch((error) => console.error("Failed to register service worker", error));
+}

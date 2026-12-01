@@ -6,14 +6,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#111313" />
   <meta name="description" content="Portfolio Łukasza Kamińskiego — projekty webowe, gry i eksperymenty." />
-  <meta property="og:image" content="./assets/me.jpg" />
+  <meta name="application-name" content="some things" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://loleus.github.io/" />
+  <meta property="og:title" content="some things — Łukasz Kamiński" />
+  <meta property="og:description" content="Portfolio Łukasza Kamińskiego — projekty webowe, gry i eksperymenty." />
+  <meta property="og:image" content="https://loleus.github.io/assets/project-covers/woozle.jpg" />
+  <meta property="og:image:alt" content="Ekran tytułowy gry Woozle" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1920" />
+  <meta property="og:image:height" content="1080" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./assets/me.jpg" />
+  <link rel="apple-touch-icon" href="./assets/pwa-icon-192.png" />
   <link rel="stylesheet" href="./css/style.css" />
   <script type="module" src="./index.js"></script>
   <title>some things</title>
 </head>
 
 <body>
+  <button class="fullscreen-toggle" id="fullscreen-toggle" type="button" aria-label="Włącz pełny ekran" aria-pressed="false" title="Włącz pełny ekran">
+    <svg class="fullscreen-icon fullscreen-icon-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" />
+    </svg>
+    <svg class="fullscreen-icon fullscreen-icon-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3" />
+    </svg>
+  </button>
   <div class="polygon-field" aria-hidden="true">
     <span class="polygon polygon-one"></span>
     <span class="polygon polygon-two"></span>

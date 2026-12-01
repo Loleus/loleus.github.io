@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "some things — Łukasz Kamiński",
+  "short_name": "some things",
+  "description": "Portfolio Łukasza Kamińskiego — projekty webowe, gry i eksperymenty.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111313",
+  "theme_color": "#111313",
+  "icons": [
+    {
+      "src": "./assets/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

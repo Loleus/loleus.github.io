@@ -65,6 +65,43 @@ button {
   font: inherit;
 }
 
+.fullscreen-toggle {
+  position: fixed;
+  z-index: 60;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(24, 28, 26, 0.88);
+  color: var(--text);
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.fullscreen-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.fullscreen-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.fullscreen-icon-exit,
+.fullscreen-toggle[aria-pressed="true"] .fullscreen-icon-enter {
+  display: none;
+}
+
+.fullscreen-toggle[aria-pressed="true"] .fullscreen-icon-exit {
+  display: block;
+}
+
 img {
   display: block;
   max-width: 100%;
