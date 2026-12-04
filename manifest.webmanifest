@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "some things — Łukasz Kamiński",
+  "name": "some things",
   "short_name": "some things",
-  "description": "Portfolio Łukasza Kamińskiego — projekty webowe, gry i eksperymenty.",
+  "description": "Portfolio Łukasza Kamińskiego",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
